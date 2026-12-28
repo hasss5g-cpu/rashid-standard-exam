@@ -1,0 +1,12 @@
+node_modules/
+.env
+data/
+!data/.gitkeep
+test-output/
+.tmp/
+*.log
+*.surge-token
+*.cloudflared.log
+*.lnk
+Thumbs.db
+.DS_Store
