@@ -204,7 +204,7 @@ pnpm test          # 12 اختبار API وأمان
 pnpm test:a11y     # تدقيق axe-core: 9 حالات حاسوب/جوال دون مخالفات
 pnpm test:e2e      # اختبار متصفح شامل (Playwright + Chrome)
 pnpm test:worker   # فحص حي لخادم Cloudflare Worker المنشور (يتطلب شبكة وكلمة المرور)
-pnpm verify        # تشغيل الفحوص كلها متتابعة
+pnpm verify        # تشغيل الفحوص المحلية متتابعة (Worker الحي يُفحص بالأمر أعلاه)
 ```
 
 - اختبارات المتصفح تحتاج Google Chrome على
