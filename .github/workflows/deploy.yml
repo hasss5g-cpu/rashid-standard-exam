@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@v4
       - name: ضبط عنوان خدمة التوثيق
         env:
-          EXAM_API_BASE: ${{ vars.EXAM_API_BASE || 'https://marshall-layout-supply-seas.trycloudflare.com' }}
+          EXAM_API_BASE: ${{ vars.EXAM_API_BASE || 'https://rashid-exam-api.bn-sport-alhasan.workers.dev' }}
         run: node scripts/set-api-base.mjs "$EXAM_API_BASE"
       - name: تهيئة GitHub Pages
         uses: actions/configure-pages@v5

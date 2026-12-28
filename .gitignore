@@ -4,6 +4,8 @@ data/
 !data/.gitkeep
 test-output/
 .tmp/
+.wrangler/
+.dev.vars
 *.log
 *.surge-token
 *.cloudflared.log

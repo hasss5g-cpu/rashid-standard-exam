@@ -1,0 +1,20 @@
+name = "rashid-exam-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rashid-exam-db"
+database_id = "508ba0a2-34bd-4856-b09d-41fa2139fe13"
+
+[[kv_namespaces]]
+binding = "EVIDENCE"
+id = "0fc5c175e68a436786cef6adb92e82ef"
+
+[vars]
+ALLOWED_ORIGINS = "https://hasss5g-cpu.github.io,https://rashid-exam.surge.sh"

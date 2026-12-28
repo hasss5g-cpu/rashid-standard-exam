@@ -9,6 +9,7 @@
     "test": "node --test tests/api.test.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "test:a11y": "node tests/a11y.mjs",
+    "test:worker": "node tests/worker-smoke.mjs",
     "check": "node scripts/check.mjs",
     "verify": "node scripts/check.mjs && node --test tests/api.test.mjs && node tests/a11y.mjs && node tests/e2e.mjs"
   },
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
-    "playwright-core": "1.58.2"
+    "playwright-core": "1.58.2",
+    "wrangler": "^4.177.0"
   }
 }

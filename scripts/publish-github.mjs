@@ -26,10 +26,12 @@ const INCLUDE = [
   "pnpm-lock.yaml",
   "README.md",
   "THIRD-PARTY.md",
+  "wrangler.toml",
   "public",
   "scripts",
   "server",
   "tests",
+  "worker",
 ];
 // ملاحظة: لا نمنع اسم data داخل public؛ لأنه يحتوي قائمة الطلاب المنشورة.
 // البيانات الخاصة في data/ بجذر المشروع غير مشمولة أصلًا في INCLUDE.
