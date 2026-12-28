@@ -56,9 +56,19 @@ try {
   let response = await home.goto(`${server.baseUrl}/`, { waitUntil: "networkidle" });
   assert.equal(response.status(), 200);
   assert.match(await home.title(), /الاختبار المعياري/);
-  const heroTitle = await home.locator("#hero-title").innerText();
-  assert.match(heroTitle, /الاختبار المعياري/);
-  assert.match(heroTitle, /بوابتك إلى التميّز/);
+  const heroTitle = (await home.locator("#hero-title").innerText()).trim();
+  assert.equal(heroTitle, "الاختبار المعياري");
+  const heroSectionText = await home.locator(".hero").innerText();
+  assert.ok(!heroSectionText.includes("بوابتك إلى التميّز"), "العنوان الفرعي القديم يجب أن يكون محذوفًا");
+  assert.ok(!heroSectionText.includes("أدِّ الاختبار على المنصة الرسمية، ثم وثّق إنجازك برفع صورة الشاشة."), "النص التعريفي القديم يجب أن يكون محذوفًا");
+  assert.ok(!heroSectionText.includes("لديّ شاهد — وثّق إتمامي"), "الزر الثانوي القديم يجب أن يكون محذوفًا");
+  const docCta = home.locator("#doc-cta");
+  assert.equal((await docCta.innerText()).trim(), "صور الشاشة ووثق دخولك للاختبار");
+  assert.equal(await docCta.getAttribute("href"), "#submit");
+  const docBox = await docCta.boundingBox();
+  assert.ok(docBox && docBox.width >= 380 && docBox.height >= 70, "زر التوثيق يجب أن يكون كبيرًا");
+  assert.ok(docBox.y > 0 && docBox.y + docBox.height < 1000, "زر التوثيق يجب أن يكون ظاهرًا أول الصفحة");
+  assert.match(await docCta.evaluate((el) => getComputedStyle(el).animationName), /docCtaGlow/);
   assert.equal(await home.locator("#platform-link").getAttribute("href"), "https://ekhtibar.moe.gov.sa/");
   assert.equal(await home.locator("#platform-link").getAttribute("target"), "_blank");
   assert.match(await home.locator("#platform-link").getAttribute("rel"), /noopener/);
@@ -74,6 +84,9 @@ try {
   await home.waitForFunction(() => !document.querySelector("#class-select").disabled);
   assert.equal(await home.locator("#class-select option").count(), 10);
   await home.screenshot({ path: "test-output/final-home-desktop.png" });
+  await docCta.click();
+  await home.waitForFunction(() => location.hash === "#submit");
+  assert.equal(await home.locator("#submit-title").isVisible(), true);
 
   step("الطالب: اختيار الاسم ورفع الشاهد والإقرار");
   await home.selectOption("#class-select", "1");
@@ -345,6 +358,9 @@ try {
   assert.ok(mobileHomeMetrics.scrollWidth <= mobileHomeMetrics.clientWidth, "لا يوجد تجاوز أفقي في الجوال");
   const mobileCtaBox = await mobileHome.locator("#platform-link").boundingBox();
   assert.ok(mobileCtaBox && visibleInViewportY(mobileCtaBox, 844), "زر المنصة ظاهر في أول شاشة الجوال");
+  assert.equal((await mobileHome.locator("#doc-cta").innerText()).trim(), "صور الشاشة ووثق دخولك للاختبار");
+  const mobileDocBox = await mobileHome.locator("#doc-cta").boundingBox();
+  assert.ok(mobileDocBox && visibleInViewportY(mobileDocBox, 844), "زر التوثيق ظاهر في أول شاشة الجوال");
   await mobileHome.screenshot({ path: "test-output/final-mobile-home.png" });
   await mobileHome.evaluate(() => document.querySelector("#submit-title").scrollIntoView({ block: "start" }));
   await mobileHome.waitForTimeout(1000);
