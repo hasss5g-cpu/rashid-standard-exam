@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>لوحة متابعة الاختبار المعياري | مدرسة محمد الراشد المتوسطة</title>
+  <meta name="theme-color" content="#0b3b32">
+  <link rel="icon" href="../assets/img/emblem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/tajawal-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <div class="boot-screen" id="boot-screen" role="status" aria-live="polite">
+    <img src="../assets/img/emblem.svg" width="64" height="64" alt="">
+    <span class="spinner spinner-dark" aria-hidden="true"></span>
+    <p>جارٍ تحميل لوحة المتابعة…</p>
+  </div>
+
+  <main class="login-screen" id="login-screen" aria-labelledby="login-title" hidden>
+    <div class="login-art">
+      <div class="art-pattern" aria-hidden="true"></div>
+      <span class="art-orbit art-orbit-one" aria-hidden="true"></span>
+      <span class="art-orbit art-orbit-two" aria-hidden="true"></span>
+      <span class="art-spark art-spark-one" aria-hidden="true">✦</span>
+      <span class="art-spark art-spark-two" aria-hidden="true">✦</span>
+      <a class="art-brand" href="../">
+        <img src="../assets/img/emblem.svg" width="50" height="50" alt="">
+        <span>
+          <strong>مدرسة محمد الراشد المتوسطة</strong>
+          <small>بوابة الاختبار المعياري</small>
+        </span>
+      </a>
+      <div class="art-copy">
+        <p class="art-eyebrow">بوابة الإدارة</p>
+        <p class="art-title">كل إنجاز <span>يستحق المتابعة.</span></p>
+        <p>تابع تسليمات الاختبار المعياري، واستعرض الشواهد، واعرف المنجزين والمتأخرين في مكان واحد.</p>
+      </div>
+      <div class="art-features" aria-hidden="true">
+        <span><svg class="icon"><use href="../assets/img/icons.svg#icon-chart"></use></svg> متابعة دقيقة</span>
+        <span><svg class="icon"><use href="../assets/img/icons.svg#icon-shield"></use></svg> شواهد محمية</span>
+        <span><svg class="icon"><use href="../assets/img/icons.svg#icon-users"></use></svg> إحصاءات فورية</span>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-inner">
+        <a class="back-link" href="../">
+          <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-arrow-right"></use></svg>
+          العودة إلى بوابة الطلاب
+        </a>
+        <div class="login-brand">
+          <img src="../assets/img/emblem.svg" width="46" height="46" alt="">
+          <span>
+            <strong>مدرسة محمد الراشد المتوسطة</strong>
+            <small>لوحة متابعة الاختبار المعياري</small>
+          </span>
+        </div>
+        <div class="login-heading">
+          <span class="login-lock" aria-hidden="true">
+            <svg class="icon"><use href="../assets/img/icons.svg#icon-lock"></use></svg>
+          </span>
+          <p class="login-eyebrow">لوحة الإدارة</p>
+          <h1 id="login-title">أهلًا بك في لوحة المتابعة</h1>
+          <p>أدخل الرقم السري للوصول إلى إحصاءات الاختبار وشواهد الطلاب.</p>
+        </div>
+        <form class="login-form" id="login-form" novalidate>
+          <label for="admin-password">الرقم السري للإدارة</label>
+          <div class="password-field">
+            <input type="password" id="admin-password" name="password" inputmode="numeric" autocomplete="current-password" placeholder="أدخل الرقم السري" maxlength="128" required aria-describedby="login-message">
+            <button type="button" class="password-toggle" id="toggle-password" aria-label="إظهار الرقم السري">
+              <svg class="icon" aria-hidden="true"><use id="password-eye" href="../assets/img/icons.svg#icon-eye"></use></svg>
+            </button>
+          </div>
+          <p class="login-message" id="login-message" role="alert" hidden></p>
+          <button class="login-btn" id="login-btn" type="submit">
+            <span class="login-btn-label">دخول لوحة الإدارة</span>
+            <span class="spinner btn-spinner" aria-hidden="true"></span>
+            <svg class="icon login-btn-arrow" aria-hidden="true"><use href="../assets/img/icons.svg#icon-arrow-right"></use></svg>
+          </button>
+        </form>
+        <p class="login-privacy">
+          <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-shield"></use></svg>
+          <span>الوصول مخصص لإدارة المدرسة، ولا تُعرض الشواهد لبقية الطلاب.</span>
+        </p>
+      </div>
+      <p class="login-foot">لوحة متابعة الاختبار المعياري <span aria-hidden="true">•</span> العام الدراسي 1448هـ</p>
+    </div>
+  </main>
+
+  <div class="admin-app" id="dashboard" hidden>
+    <aside class="sidebar" aria-label="القائمة الجانبية">
+      <div>
+        <a class="side-brand" href="../" title="العودة إلى بوابة الطلاب">
+          <img src="../assets/img/emblem.svg" width="46" height="46" alt="">
+          <span>
+            <strong>مدرسة محمد الراشد</strong>
+            <small>بوابة الاختبار المعياري</small>
+          </span>
+        </a>
+        <p class="side-section-label">لوحة المتابعة</p>
+        <nav class="side-nav" aria-label="التنقل داخل اللوحة">
+          <a class="is-active" href="#overview">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-chart"></use></svg>
+            نظرة عامة
+          </a>
+          <a href="#students">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-list"></use></svg>
+            قائمة الطلاب
+          </a>
+          <button type="button" id="sidebar-refresh">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-refresh"></use></svg>
+            تحديث البيانات
+          </button>
+        </nav>
+      </div>
+      <div class="side-bottom">
+        <div class="side-year">
+          <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-calendar"></use></svg>
+          <span><small>العام الدراسي</small><strong>1448هـ • الثاني المتوسط</strong></span>
+        </div>
+        <a class="side-site-link" href="../">
+          <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-home"></use></svg>
+          العودة إلى بوابة الطلاب
+        </a>
+        <div class="side-user">
+          <span class="user-avatar" aria-hidden="true"><svg class="icon"><use href="../assets/img/icons.svg#icon-user"></use></svg></span>
+          <span><strong>إدارة المدرسة</strong><small>مشرف البوابة</small></span>
+        </div>
+        <button class="side-logout" id="logout-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-logout"></use></svg>
+          تسجيل الخروج
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="mobile-topbar">
+        <a class="mobile-brand" href="../">
+          <img src="../assets/img/emblem.svg" width="38" height="38" alt="">
+          <span><strong>مدرسة محمد الراشد</strong><small>لوحة المتابعة</small></span>
+        </a>
+        <div class="mobile-actions">
+          <button type="button" id="mobile-refresh" aria-label="تحديث البيانات">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-refresh"></use></svg>
+          </button>
+          <button type="button" id="mobile-logout" aria-label="تسجيل الخروج">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-logout"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-main">
+        <div class="dash-loading" id="dash-loading" role="status" aria-live="polite">
+          <span class="spinner spinner-dark" aria-hidden="true"></span>
+          <p>جارٍ تحميل بيانات الطلاب…</p>
+        </div>
+        <div class="dash-error" id="dash-error" role="alert" hidden>
+          <span class="dash-error-icon" aria-hidden="true"><svg class="icon"><use href="../assets/img/icons.svg#icon-warning"></use></svg></span>
+          <h2>تعذر تحميل البيانات</h2>
+          <p id="dash-error-text">تحقق من اتصالك بالإنترنت ثم أعد المحاولة.</p>
+          <button class="btn-outline" id="retry-overview" type="button">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-refresh"></use></svg>
+            إعادة المحاولة
+          </button>
+        </div>
+
+        <div id="dash-content" hidden>
+          <header class="dash-header" id="overview">
+            <div class="dash-title">
+              <p class="dash-eyebrow"><span aria-hidden="true"></span> لوحة الإدارة</p>
+              <h1>متابعة <span>إنجاز الاختبار المعياري</span></h1>
+              <p class="dash-welcome">نظرة شاملة على تسليمات الطلاب وشواهدهم، أولًا بأول.</p>
+            </div>
+            <div class="dash-tools">
+              <div class="live-state" aria-live="polite">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>تحديث تلقائي</span>
+                <span class="live-sep" aria-hidden="true"></span>
+                <span>آخر تحديث <time id="last-updated">—</time></span>
+              </div>
+              <div class="dash-actions">
+                <button class="btn-outline" id="refresh-btn" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-refresh"></use></svg>
+                  تحديث
+                </button>
+                <button class="btn-soft" id="export-btn" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-download"></use></svg>
+                  تصدير CSV
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <section class="stats-grid" aria-label="إحصاءات الاختبار">
+            <article class="stat-card stat-total">
+              <div class="stat-top">
+                <span class="stat-label">إجمالي الطلاب</span>
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-users"></use></svg></span>
+              </div>
+              <div class="stat-value-row"><strong class="stat-value" id="stat-total">0</strong><span class="stat-unit">طالبًا</span></div>
+              <p class="stat-foot" id="stat-total-foot">موزعون على 9 صفوف</p>
+            </article>
+            <article class="stat-card stat-done">
+              <div class="stat-top">
+                <span class="stat-label">أدوا الاختبار</span>
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-check-circle"></use></svg></span>
+              </div>
+              <div class="stat-value-row"><strong class="stat-value" id="stat-completed">0</strong><span class="stat-unit">طالبًا</span></div>
+              <p class="stat-foot">تم استلام شواهدهم</p>
+            </article>
+            <article class="stat-card stat-pending">
+              <div class="stat-top">
+                <span class="stat-label">لم يختبروا بعد</span>
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-clock"></use></svg></span>
+              </div>
+              <div class="stat-value-row"><strong class="stat-value" id="stat-pending">0</strong><span class="stat-unit">طالبًا</span></div>
+              <p class="stat-foot">بحاجة إلى متابعة وتذكير</p>
+            </article>
+            <article class="stat-card stat-rate">
+              <div class="stat-top">
+                <span class="stat-label">نسبة الإنجاز</span>
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-chart"></use></svg></span>
+              </div>
+              <div class="stat-value-row"><strong class="stat-value" id="stat-rate" dir="ltr">0%</strong></div>
+              <p class="stat-foot">نسبة الطلاب الذين وثّقوا اختبارهم</p>
+              <span class="stat-rate-mark" aria-hidden="true"></span>
+            </article>
+          </section>
+
+          <section class="insights-grid" aria-label="مؤشرات التقدم">
+            <article class="panel progress-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">نظرة كلية</p>
+                  <h2>نسبة الإنجاز</h2>
+                </div>
+                <span class="panel-round-icon"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-chart"></use></svg></span>
+              </div>
+              <div class="progress-body">
+                <div class="donut" id="donut" role="img" aria-label="نسبة الإنجاز">
+                  <div class="donut-inner">
+                    <strong id="donut-value" dir="ltr">0%</strong>
+                    <span>من الطلاب</span>
+                  </div>
+                </div>
+                <div class="progress-summary">
+                  <p id="progress-text"></p>
+                  <ul class="legend">
+                    <li>
+                      <span class="legend-dot legend-done" aria-hidden="true"></span>
+                      <span>أدوا الاختبار</span>
+                      <strong id="legend-done">0</strong>
+                    </li>
+                    <li>
+                      <span class="legend-dot legend-pending" aria-hidden="true"></span>
+                      <span>لم يختبروا بعد</span>
+                      <strong id="legend-pending">0</strong>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p class="progress-note" id="progress-note">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-info"></use></svg>
+                <span>تُحسب النسبة من الطلاب الذين تم توثيق شاهدهم.</span>
+              </p>
+            </article>
+
+            <article class="panel classes-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">حسب الصف الدراسي</p>
+                  <h2>الإنجاز حسب الصفوف</h2>
+                </div>
+                <span class="panel-meta" id="classes-count">9 صفوف</span>
+              </div>
+              <div class="class-progress-list" id="class-progress-list"></div>
+            </article>
+          </section>
+
+          <section class="panel students-panel" id="students" aria-labelledby="students-title">
+            <div class="students-head">
+              <div>
+                <p class="panel-kicker">سجل المتابعة</p>
+                <h2 id="students-title">قائمة الطلاب</h2>
+              </div>
+              <p class="students-count" id="students-count"></p>
+            </div>
+
+            <div class="filters">
+              <div class="filter-search">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-search"></use></svg>
+                <input type="search" id="student-search" placeholder="ابحث باسم الطالب…" aria-label="البحث باسم الطالب" autocomplete="off">
+              </div>
+              <div class="filter-select">
+                <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-school"></use></svg>
+                <select id="filter-class" aria-label="تصفية حسب الصف">
+                  <option value="all">جميع الصفوف</option>
+                </select>
+              </div>
+              <div class="status-tabs" id="status-tabs" role="group" aria-label="تصفية حسب الحالة">
+                <button class="status-tab is-active" type="button" data-status="all" aria-pressed="true">الكل <span id="count-all">0</span></button>
+                <button class="status-tab" type="button" data-status="pending" aria-pressed="false">لم يختبر <span id="count-pending">0</span></button>
+                <button class="status-tab" type="button" data-status="completed" aria-pressed="false">أدوا الاختبار <span id="count-completed">0</span></button>
+              </div>
+            </div>
+
+            <div class="table-scroll" id="table-scroll" tabindex="0" aria-label="جدول الطلاب">
+              <table class="students-table" id="students-table">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">اسم الطالب</th>
+                    <th scope="col">الصف</th>
+                    <th scope="col">الحالة</th>
+                    <th scope="col">وقت التسليم</th>
+                    <th scope="col">الشاهد</th>
+                  </tr>
+                </thead>
+                <tbody id="students-body"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true"><svg class="icon"><use href="../assets/img/icons.svg#icon-search"></use></svg></span>
+                <h3>لا يوجد طلاب مطابقون</h3>
+                <p>جرّب تغيير كلمة البحث أو إزالة الفلاتر لعرض النتائج.</p>
+                <button class="btn-outline" id="clear-filters" type="button">مسح الفلاتر</button>
+              </div>
+            </div>
+            <div class="table-foot">
+              <span>يعرض الجدول <strong id="students-shown">0</strong> من أصل <strong id="students-total-foot">0</strong> طالبًا</span>
+              <span class="table-hint">مرّر أفقيًا لعرض جميع الأعمدة عند الحاجة</span>
+            </div>
+          </section>
+
+          <footer class="dash-footer">
+            <p>بوابة الاختبار المعياري <span aria-hidden="true">•</span> مدرسة محمد الراشد المتوسطة <span aria-hidden="true">•</span> العام الدراسي 1448هـ</p>
+            <p>تُحدَّث البيانات تلقائيًا كل 30 ثانية.</p>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="evidence-modal" aria-hidden="true" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="evidence-title" aria-describedby="evidence-meta">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <span class="modal-title-icon" aria-hidden="true"><svg class="icon"><use href="../assets/img/icons.svg#icon-image"></use></svg></span>
+          <div>
+            <p class="modal-kicker">شاهد الإتمام</p>
+            <h2 id="evidence-title"></h2>
+            <p id="evidence-meta" class="modal-meta"></p>
+          </div>
+        </div>
+        <button class="icon-button" id="close-evidence" type="button" aria-label="إغلاق نافذة الشاهد">
+          <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-x"></use></svg>
+        </button>
+      </div>
+      <div class="evidence-viewport">
+        <div class="evidence-loading" id="evidence-loading">
+          <span class="spinner spinner-dark" aria-hidden="true"></span>
+          <p>جارٍ تحميل صورة الشاهد…</p>
+        </div>
+        <div class="evidence-error" id="evidence-error" hidden>
+          <span class="evidence-error-icon" aria-hidden="true"><svg class="icon"><use href="../assets/img/icons.svg#icon-warning"></use></svg></span>
+          <p id="evidence-error-text">تعذر تحميل صورة الشاهد.</p>
+          <button class="btn-outline" id="retry-evidence" type="button">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-refresh"></use></svg>
+            إعادة المحاولة
+          </button>
+        </div>
+        <img id="evidence-image" alt="شاهد إتمام الاختبار" hidden>
+      </div>
+      <div class="modal-foot">
+        <div class="evidence-info">
+          <span class="meta-chip"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-clock"></use></svg><time id="evidence-time"></time></span>
+          <span class="meta-chip" id="evidence-size"></span>
+          <span class="meta-chip meta-chip-private"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-shield"></use></svg> خاص بالإدارة</span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-danger-ghost" id="revoke-btn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-warning"></use></svg>
+            إتاحة الإعادة
+          </button>
+          <button class="btn-outline" id="download-evidence" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#icon-download"></use></svg>
+            تنزيل الصورة
+          </button>
+          <button class="btn-soft" id="close-evidence-foot" type="button">إغلاق</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="noscript-note">يلزم تشغيل JavaScript لاستخدام لوحة المتابعة.</div>
+  </noscript>
+</body>
+</html>

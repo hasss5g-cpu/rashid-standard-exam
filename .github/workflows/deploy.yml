@@ -1,0 +1,39 @@
+name: نشر الواجهة على GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب المستودع
+        uses: actions/checkout@v4
+      - name: ضبط عنوان خدمة التوثيق
+        env:
+          EXAM_API_BASE: ${{ vars.EXAM_API_BASE || 'https://marshall-layout-supply-seas.trycloudflare.com' }}
+        run: node scripts/set-api-base.mjs "$EXAM_API_BASE"
+      - name: تهيئة GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: تجهيز ملفات الواجهة
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+      - name: النشر
+        id: deployment
+        uses: actions/deploy-pages@v4

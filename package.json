@@ -1,0 +1,25 @@
+{
+  "name": "rashid-standard-exam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "بوابة الاختبار المعياري — مدرسة محمد الراشد المتوسطة",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/api.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:a11y": "node tests/a11y.mjs",
+    "check": "node scripts/check.mjs",
+    "verify": "node scripts/check.mjs && node --test tests/api.test.mjs && node tests/a11y.mjs && node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=24.0"
+  },
+  "dependencies": {
+    "busboy": "1.6.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "1.58.2"
+  }
+}
