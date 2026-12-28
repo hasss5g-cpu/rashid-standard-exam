@@ -31,7 +31,9 @@ const INCLUDE = [
   "server",
   "tests",
 ];
-const BLOCKED = new Set(["node_modules", "data", "test-output", ".tmp", ".env", ".git", "__pycache__"]);
+// ملاحظة: لا نمنع اسم data داخل public؛ لأنه يحتوي قائمة الطلاب المنشورة.
+// البيانات الخاصة في data/ بجذر المشروع غير مشمولة أصلًا في INCLUDE.
+const BLOCKED = new Set(["node_modules", "test-output", ".tmp", ".env", ".git", "__pycache__"]);
 
 function collect(absPath, relativePath) {
   const stat = fs.statSync(absPath);
